@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Job Portal{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Latest Job Opportunities</h1>
+
+{% if jobs %}
+    <div class="row">
+        {% for job in jobs %}
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ job.title }}</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">{{ job.company }} • {{ job.location }}</h6>
+                        <p class="card-text">
+                            <strong>Category:</strong> {{ job.get_category_display }}<br>
+                            <strong>Posted:</strong> {{ job.created_at|date:"d M Y" }}
+                        </p>
+                        <p class="card-text text-truncate" style="max-height: 80px; overflow:hidden;">
+                            {{ job.description|truncatewords:40 }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        No jobs posted yet. {% if user.is_authenticated and user.profile.role == 'recruiter' %}
+            <a href="{% url 'post_job' %}">Post your first job!</a>
+        {% endif %}
+    </div>
+{% endif %}
+{% endblock %}

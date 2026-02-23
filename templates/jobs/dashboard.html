@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h1>Dashboard</h1>
+
+{% if user.profile.role == 'recruiter' %}
+    <h3>Your Posted Jobs ({{ jobs.count }})</h3>
+{% else %}
+    <h3>Available Jobs ({{ jobs.count }})</h3>
+{% endif %}
+
+{% if jobs %}
+    <ul class="list-group">
+        {% for job in jobs %}
+            <li class="list-group-item">
+                <strong>{{ job.title }}</strong> at {{ job.company }}<br>
+                <small>{{ job.location }} • {{ job.get_category_display }} • Posted {{ job.created_at|timesince }} ago</small>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p class="mt-3">No jobs found yet.</p>
+{% endif %}
+
+{% if user.profile.role == 'recruiter' %}
+    <a href="{% url 'post_job' %}" class="btn btn-success mt-3">Post New Job</a>
+{% endif %}
+{% endblock %}
